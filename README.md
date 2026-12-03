@@ -11,7 +11,7 @@ Capote records your meeting, writes down who said what, and gives you notes
 you can skim in half a minute. The recording and the transcription happen on
 your own computer.
 
-**[Download for Mac](../../releases/latest)** · [See it at work](https://donlion.github.io/capote-public/)
+**[Download for Mac](../../releases/latest)** · [See it at work](https://capote.dev/)
 
 ## Your meetings stay yours
 
