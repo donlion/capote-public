@@ -54,8 +54,7 @@ move or delete it without Capote.
 2. **Open it.** macOS will refuse the first time, because Capote is not yet
    signed with an Apple certificate. Go to System Settings › Privacy &
    Security, scroll down and choose **Open Anyway**. Once is enough.
-3. **Install the transcriber:** `brew install whisper-cpp`
-4. **Press Record.** Capote offers to download its speech models the first
+3. **Press Record.** Capote offers to download its speech models the first
    time (about 620 MB).
 
 You need a Mac with Apple silicon and macOS 14.2 or newer. For the notes you
