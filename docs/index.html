@@ -7,7 +7,7 @@
 <meta name="description" content="Meeting notes that stay on your Mac.">
 <meta property="og:title" content="Capote">
 <meta property="og:description" content="Meeting notes that stay on your Mac.">
-<meta property="og:image" content="https://donlion.github.io/capote-public/assets/icon.png">
+<meta property="og:image" content="https://capote.dev/assets/icon.png">
 <link rel="icon" href="assets/icon.png">
 <style>
   /* In Cold Blood, as in the app. */
@@ -255,7 +255,7 @@ function onScroll() {
 // hands over the link instead: the share sheet on a phone, the clipboard elsewhere.
 // (An iPad says it is a Mac; it is told apart by having a touch screen.)
 const ON_MAC = /Mac/.test(navigator.platform || navigator.userAgent) && !(navigator.maxTouchPoints > 1) && !/iPhone|iPad|iPod|Android/.test(navigator.userAgent);
-const LINK = 'https://donlion.github.io/capote-public/';
+const LINK = 'https://capote.dev/';
 if (!ON_MAC) {
   const canShare = typeof navigator.share === 'function';
   document.querySelectorAll('.get').forEach((button) => {
