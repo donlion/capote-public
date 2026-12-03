@@ -28,6 +28,10 @@ Capote has no servers.
   or accounts of its own, and starts the tool with as little access as it
   allows: for Claude Code and Codex, the one meeting's folder and nothing else
   on your Mac.
+- **Fact boxes, if you switch them on.** An experiment: while recording, a
+  product or company that comes up is explained in a small box on your
+  screen. Only then do the last lines said go to the AI tool during the
+  meeting, and it may search the web with them. It is given no files.
 - **Or keep it all local.** Choose Ollama and the notes are written on your
   Mac too. Then nothing about the meeting goes anywhere.
 - **No account, no tracking.** There is nothing to sign up for. Capote itself
