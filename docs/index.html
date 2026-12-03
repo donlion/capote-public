@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capote</title>
+<meta name="description" content="Meeting notes that stay on your Mac.">
+<meta property="og:title" content="Capote">
+<meta property="og:description" content="Meeting notes that stay on your Mac.">
+<meta property="og:image" content="https://donlion.github.io/capote-public/assets/icon.png">
+<link rel="icon" href="assets/icon.png">
+<style>
+  /* In Cold Blood, as in the app. */
+  :root { --paper: #f2eee5; --card: #faf7f0; --hover: #e3dccd; --track: #d6cfbf; --line: #d6cfbf; --ink: #141211; --soft: #4d4742; --faint: #857d74; --accent: #c92a22; --on-accent: #fff5ee; --accent-ink: #b3211c; --accent-soft: #ecd9d2; --red: #d1261f; --on-red: #141211; --red-soft: #f0d3cd; --chip: #141211; --chip-ink: #f2eee5; }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #171717; --card: #1f1f1f; --hover: #2c2c2c; --track: #343434; --line: #303030; --ink: #efebe4; --soft: #b1ada6; --faint: #78746e; --accent: #b3251e; --on-accent: #fff5ee; --accent-ink: #ee4a3f; --accent-soft: #33201e; --red: #ee4a3f; --on-red: #171717; --red-soft: #33201e; --chip: #000; --chip-ink: #efebe4; }
+    .glasses-light { display: none !important; }
+  }
+  @media (prefers-color-scheme: light) { .glasses-dark { display: none !important; } }
+  /* Fraunces, for the name and the page's own headings. Open-licensed (SIL OFL
+     1.1, see assets/fonts/Fraunces-OFL.txt) and kept on the site, so nothing is
+     fetched from anyone else. The app's own screens keep the app's type. */
+  @font-face { font-family: Fraunces; src: url('assets/fonts/Fraunces.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
+  :root { --display: Fraunces, "Iowan Old Style", "Palatino Linotype", Georgia, serif; }
+  * { box-sizing: border-box; }
+  /* Nothing may make the page wider than the window. `clip` and not `hidden`:
+     hidden would turn the body into the thing that scrolls, and the page
+     would no longer hear the scrolling. */
+  html, body { overflow-x: clip; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+  .serif { font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif; }
+
+  h1 { font: 700 clamp(30px, 4.2vw, 46px)/1.03 var(--display); letter-spacing: -0.03em; margin: 44px 0 0; }
+  .get { display: inline-block; margin-top: 28px; padding: 13px 24px; border-radius: 10px; background: var(--accent); color: var(--on-accent); font-weight: 650; font-size: 16px; text-decoration: none; }
+  .needs { margin: 10px 0 0; color: var(--faint); font-size: 13.5px; }
+  .needs b { color: var(--soft); font-weight: 600; }
+  .copied { display: block; min-height: 20px; }
+
+  /* ---- The recording screen, as the app shows it ------------------------- */
+  .brand { position: absolute; z-index: 30; left: 0; right: 0; top: 30px; text-align: center; font: 700 52px/1 var(--display); letter-spacing: -.01em; }
+  .glasses { width: 64px; height: auto; display: block; margin: 0 auto 18px; }
+  .rec-live { display: inline-flex; align-items: center; gap: 7px; color: var(--accent-ink); font-weight: 650; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+  .rec-live i { width: 8px; height: 8px; border-radius: 50%; background: var(--red); animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .35; } }
+  .bigclock { position: relative; display: inline-block; font-size: 70px; font-weight: 300; font-variant-numeric: tabular-nums; letter-spacing: -.02em; line-height: 1.1; margin: 8px 0 0; }
+  .bigclock::after { content: ""; position: absolute; left: 4px; right: 4px; bottom: 6px; height: 2px; border-radius: 1px; background: var(--accent-ink); transform: scaleX(0); opacity: 0; }
+  .bigclock.marked::after { animation: sweep 1.6s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes sweep { 0% { transform: scaleX(0); opacity: 1; } 18%, 75% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+  .two { display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap; }
+  .pill-mark, .pill-stop { display: inline-flex; align-items: center; gap: 8px; border-radius: 99px; padding: 9px 16px; transition: transform .12s; }
+  .pill-mark { border: 1px solid var(--line); background: var(--card); }
+  .pill-mark svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .pill-stop { background: var(--ink); color: var(--paper); font-weight: 650; padding: 10px 18px; }
+  .pill-stop i { width: 11px; height: 11px; border-radius: 2px; background: var(--red); }
+  .pill-mark:active, .pill-stop:active { transform: scale(.97); }
+  .stage { min-height: 100vh; display: grid; align-content: center; justify-items: center; text-align: center; padding: 128px 24px 60px; position: relative; }
+  .stage .bigclock { font-size: clamp(64px, 13vw, 132px); }
+  /* As wide as the window, whatever the padding around it. */
+  .wide-osc { display: block; width: 100vw; height: 150px; justify-self: start; margin: 4px 0 26px calc((100% - 100vw) / 2); }
+
+  /* ---- What is said, as the page goes by --------------------------------- */
+  .col { max-width: 640px; margin: 0 auto; padding: 0 24px; }
+  .talk { padding: 40px 0 10px; }
+  .said-line { display: grid; grid-template-columns: 54px 1fr; gap: 6px; padding: 5.5vh 0; font-size: 21px; line-height: 1.4; opacity: .12; transform: translateY(10px); transform-origin: left center; transition: opacity .5s, transform .5s, filter .5s; }
+  .said-line.in { opacity: 1; transform: none; }
+  .said-line time { color: var(--faint); font: 12px/2.2 ui-monospace, Menlo, monospace; }
+  .said-line b { margin-right: 7px; }
+  .v1 { color: var(--accent-ink); } .v2 { color: var(--ink); } .v3 { color: var(--soft); }
+  .kept { margin: -2vh 0 3vh 60px; display: flex; gap: 18px; align-items: center; opacity: 0; transform: scale(.94); transform-origin: left center; transition: opacity .5s .2s, transform .5s .2s; }
+  .kept.in { opacity: 1; transform: none; }
+  .slide { width: 190px; height: 118px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); padding: 14px; text-align: left; flex: none; }
+  .slide b { display: block; font-size: 13px; margin-bottom: 8px; } .slide i { display: block; height: 5px; border-radius: 3px; background: var(--track); margin: 6px 0; }
+  .kept small { color: var(--soft); font-size: 13.5px; }
+  .stopline { text-align: center; padding: 60px 0 30px; }
+
+  /* ---- What the app makes of it ------------------------------------------ */
+  .chapter { max-width: 720px; margin: 0 auto; padding: 16vh 24px 6vh; }
+  .chapter > h2 { font: 700 clamp(30px, 4.4vw, 46px)/1.08 var(--display); letter-spacing: -.02em; margin: 0 0 8px; }
+  .chapter > p { color: var(--soft); font-size: 18px; margin: 0 0 30px; max-width: 26em; }
+  .voice { display: grid; grid-template-columns: auto 1fr 200px; gap: 14px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); text-align: left; }
+  .voice .listen { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 6px 12px; }
+  .voice .listen::before { content: ""; border: 5px solid transparent; border-left: 8px solid currentColor; margin-right: -2px; }
+  .voice .who b { display: block; } .voice .who span { color: var(--faint); font-size: 12.5px; display: block; }
+  .voice .who em { font-style: normal; color: var(--soft); font-size: 13.5px; }
+  .voice .name { border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 7px 10px; min-height: 36px; font-weight: 550; }
+  .voice .name:empty::before { content: "Who is this?"; color: var(--faint); font-weight: 400; }
+  .voice small { grid-column: 3; color: var(--faint); font-size: 12px; margin-top: -8px; opacity: 0; transition: opacity .3s; }
+  .voice.named small { opacity: 1; }
+  .frames { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 22px; margin-top: 22px; text-align: left; }
+  .frames figure { margin: 0; }
+  .frames .slide { width: 100%; height: 112px; }
+  .frames figcaption { margin-top: 10px; font-size: 12.5px; color: var(--soft); display: flex; gap: 8px; }
+  .frames figcaption span { font: 11.5px/1.6 ui-monospace, Menlo, monospace; color: var(--faint); }
+  .frames figcaption em { font-style: normal; }
+  .mini div { display: grid; grid-template-columns: 52px 1fr; gap: 6px; padding: 11px 0; border-top: 1px solid var(--line); font-size: 16px; text-align: left; }
+  .mini div:first-child { border-top: 0; }
+  .mini time { color: var(--faint); font: 12px/2 ui-monospace, Menlo, monospace; }
+  .mini b { margin-right: 6px; }
+  .notes h2 { font: 600 24px/1.2 "Iowan Old Style", "Palatino Linotype", Georgia, serif; letter-spacing: -.015em; margin: 0 0 6px; }
+  .notes .sum { color: var(--soft); font-size: 15px; }
+  .notes h3 { font-size: 15px; font-weight: 650; margin: 20px 0 6px; }
+  .notes ul { margin: 0; padding-left: 20px; font-size: 15px; } .notes li { margin: 5px 0; } .notes li::marker { color: var(--faint); }
+  .notes .t { color: var(--faint); font: 11px ui-monospace, Menlo, monospace; margin-left: 4px; }
+  .notes.card { text-align: left; border: 1px solid var(--line); border-radius: 12px; padding: 28px 30px; background: var(--card); position: relative; }
+
+  /* ---- The end ----------------------------------------------------------- */
+  .end { text-align: center; padding: 90px 24px 110px; }
+  .three { list-style: none; margin: 0 auto 64px; padding: 0; }
+  .three li { padding: 5px 0; font: 600 clamp(21px, 2.6vw, 27px)/1.25 var(--display); letter-spacing: -.01em; }
+  .appicon { display: block; width: 116px; height: 116px; margin: 0 auto 26px; }
+  .end .get { margin-top: 0; }
+  /* How to get past macOS the first time: plain steps, under the button. */
+  .install { max-width: 27em; margin: 72px auto 0; text-align: left; }
+  .install h3 { font-size: 13px; font-weight: 600; color: var(--faint); margin: 0 0 16px; text-align: center; }
+  .install ol { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+  .install li { counter-increment: step; position: relative; padding: 0 0 12px 34px; color: var(--soft); font-size: 15.5px; }
+  .install li::before { content: counter(step); position: absolute; left: 0; top: 1px; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--faint); color: var(--soft); font-size: 12px; font-weight: 650; display: grid; place-items: center; }
+  .install b { color: var(--ink); font-weight: 600; }
+
+  .chapter > h2 + div { margin-top: 26px; }
+  .panel { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .panel .voice:first-child { border-top: 0; }
+  .notes.card { background: var(--paper); box-shadow: 0 30px 70px -34px rgba(0,0,0,.45); }
+
+  @media (max-width: 900px) { .voice { grid-template-columns: auto 1fr; } .voice .name, .voice small { grid-column: 1 / -1; } }
+  @media (max-width: 600px) {
+    .brand { top: 22px; font-size: 38px; }
+    .stage { padding: 96px 20px 44px; min-height: 100svh; }
+    .stage .bigclock { font-size: 26vw; }
+    .wide-osc { height: 110px; margin-bottom: 20px; }
+    h1 { font-size: 32px; margin-top: 34px; }
+    .said-line { grid-template-columns: 1fr; gap: 0; font-size: 19px; padding: 4.5vh 0; }
+    .said-line time { line-height: 1.6; }
+    .kept { margin-left: 0; flex-direction: column; align-items: flex-start; gap: 10px; }
+    .notes.card { padding: 22px 20px; }
+    .chapter { padding-top: 12vh; }
+    .end { padding: 70px 20px 90px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .said-line { filter: none; } }
+</style>
+</head>
+<body>
+<div class="brand">Capote</div>
+<main>
+  <div class="stage" id="stage">
+    <img class="glasses glasses-light" data-asset="glasses.png" alt=""><img class="glasses glasses-dark" data-asset="glasses-inverted.png" alt="">
+    <span class="rec-live"><i></i>Recording</span>
+    <div class="bigclock" id="clock">00:00</div>
+    <canvas class="wide-osc" id="osc"></canvas>
+    <div class="two"><button class="pill-mark" id="mark"><svg viewBox="0 0 18 18"><path d="M5 2.5v13M5 3.5h8l-2 3 2 3H5"/></svg>Mark this moment</button><button class="pill-stop" id="go"><i></i><span>Stop</span></button></div>
+    <h1>Meeting notes that stay on your Mac.</h1>
+    <a class="get" href="https://github.com/donlion/capote-public/releases/latest">Download for Mac</a><p class="needs">Free. Apple silicon, macOS 14.2 or newer.</p>
+  </div>
+  <div class="col talk" id="talk"></div>
+  <div class="stopline" id="stopline"><span class="pill-stop"><i></i><span>Stop</span></span></div>
+  <div class="chapter" id="people"><h2>It tells the voices apart.</h2><p>Name a voice once. Capote knows it next time.</p><div class="panel" id="voices"></div></div>
+  <div class="chapter"><h2>It writes down who said what.</h2><div class="panel mini" id="mini"></div></div>
+  <div class="chapter"><h2>It keeps what was on the screen.</h2><p>Say "Capote, remember this", or press Mark.</p><div class="frames" id="frames"></div></div>
+  <div class="chapter"><h2>And hands you the notes.</h2><div class="notes card" id="notes"></div></div>
+  <div class="end" id="end"></div>
+</main>
+
+<script>
+const ASSETS = 'assets/';
+document.querySelectorAll('[data-asset]').forEach((img) => (img.src = ASSETS + img.dataset.asset));
+const $ = (id) => document.getElementById(id);
+const clamp = (v) => Math.max(0, Math.min(1, v));
+const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s) % 60).padStart(2, '0')}`;
+const STILL = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// The meeting. Everything further down the page is made from these lines.
+const SAID = [
+  ['00:04', 'Alice', 1, "Ruth's piece came in at thirty thousand words."],
+  ['00:08', 'James', 2, 'Thirty? We asked for eight.'],
+  ['00:11', 'Alice', 1, "I know. I tried cutting the trial. I couldn't."],
+  ['18:40', 'James', 2, "Here's the split. Four parts, September to December."],
+  ['18:43', 'Alice', 1, 'Capote, remember this.', 'The four parts, as they were on screen'],
+  ['18:47', 'Emma', 3, "That's got the family's name on it."],
+  ['18:49', 'Alice', 1, "It doesn't leave my laptop."],
+  ['18:52', 'Emma', 3, "Good. I can't check all of it by September, though."],
+  ['18:57', 'James', 2, 'Just part one, then. By the twentieth of July?'],
+  ['19:01', 'Emma', 3, 'Give me till the twenty-second.'],
+];
+const SLIDE = '<div class="slide"><b>The four parts</b><i style="width:80%"></i><i style="width:62%"></i><i style="width:70%"></i></div>';
+const NOTES = `<h2>Ruth's piece runs in four parts, September to December</h2>
+  <p class="sum">It came in at 30,000 words against 8,000 asked for; it runs uncut, and part one is checked first.</p>
+  <h3>Running it</h3>
+  <ul><li>30,000 words delivered; 8,000 asked for <span class="t">00:04</span></li><li>Uncut, in four parts, September to December <span class="t">18:40</span></li></ul>
+  <h3>Checking</h3>
+  <ul><li>All of it before September is not possible; part one first <span class="t">18:52</span></li></ul>
+  <h3>Next steps</h3>
+  <ul><li><b>Check part one</b> (Emma), by 22 July</li></ul>`;
+const VOICES = [['Voice 1', 'spoke for 14:20', 'Alice', '“I tried cutting the trial. I couldn\'t.”'], ['Voice 2', 'spoke for 11:05', 'James', '“Thirty? We asked for eight.”'], ['Voice 3', 'spoke for 08:35', 'Emma', '“Give me till the twenty-second.”']];
+const END = `<ul class="three"><li>Transcribed on your own computer.</li><li>Notes by the AI you already use.</li><li>No servers. No account. No tracking.</li></ul><img class="appicon glasses-light" src="${ASSETS}mark.png" alt="Capote"><img class="appicon glasses-dark" src="${ASSETS}mark-inverted.png" alt="Capote"><a class="get" href="https://github.com/donlion/capote-public/releases/latest">Download for Mac</a><div class="install"><h3>Installing it</h3><ol>
+  <li>Open the download and drag Capote to Applications.</li>
+  <li>Open Capote. macOS will refuse, because Capote is not from the App Store. Choose <b>Done</b>.</li>
+  <li>Go to System Settings › Privacy &amp; Security, scroll down, and choose <b>Open Anyway</b>. Once is enough.</li>
+</ol></div>`;
+
+$('talk').innerHTML = SAID.map(([t, name, v, text, kept]) => `<div class="said-line"><time>${t}</time><span><b class="v${v}">${name}</b>${text}</span></div>${kept ? `<div class="kept" data-kept>${SLIDE}<small>Kept because someone asked</small></div>` : ''}`).join('');
+$('voices').innerHTML = VOICES.map(([label, spoke, , said]) => `<div class="voice"><span class="listen">Listen</span><div class="who"><b>${label}</b><span>${spoke}</span><em>${said}</em></div><div class="name"></div><small>Recognised from earlier meetings</small></div>`).join('');
+$('mini').innerHTML = SAID.slice(5, 10).map(([t, name, v, text]) => `<div><time>${t}</time><span><b class="v${v}">${name}</b>${text}</span></div>`).join('');
+$('frames').innerHTML = [['18:43', 'Asked for', 'The four parts'], ['26:10', 'Marked by you', 'Checking, part one']].map(([t, kind, title]) => `<figure><div class="slide"><b>${title}</b><i style="width:78%"></i><i style="width:60%"></i><i style="width:70%"></i></div><figcaption><span>${t}</span><em>${kind}</em></figcaption></figure>`).join('');
+$('notes').innerHTML = NOTES;
+$('end').innerHTML = END;
+
+// What the mouse stands in for: a voice. Fast movement is loud, and so is a click.
+let voice = 0, lastMove = null;
+addEventListener('pointermove', (e) => {
+  if (lastMove) voice = Math.min(1, voice + Math.hypot(e.clientX - lastMove.x, e.clientY - lastMove.y) / 260);
+  lastMove = { x: e.clientX, y: e.clientY };
+});
+addEventListener('pointerdown', () => (voice = Math.min(1.2, voice + 0.75)));
+// A finger scrolling does not move a pointer, so on a phone the scrolling itself is the sound.
+let lastY = scrollY;
+addEventListener('scroll', () => { voice = Math.min(1, voice + Math.abs(scrollY - lastY) / 420); lastY = scrollY; }, { passive: true });
+
+// The thin line of the recording screen, calm at both ends as in the app.
+function drawLine(canvas, level, now) {
+  const ratio = devicePixelRatio || 1;
+  const w = canvas.clientWidth * ratio, h = canvas.clientHeight * ratio;
+  if (!w) return;
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  const g = canvas.getContext('2d');
+  g.clearRect(0, 0, w, h);
+  g.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--ink');
+  g.lineJoin = 'round';
+  {
+    const t = now, gain = 1;
+    g.beginPath();
+    for (let x = 0; x <= w; x += 3 * ratio) {
+      const y = h / 2 + Math.min(1, level * gain) * Math.sin((x / w) * Math.PI) ** 2.2 * h * 0.42 * (Math.sin(x / (21 * ratio) + t / 130) * 0.55 + Math.sin(x / (8.5 * ratio) - t / 85) * 0.3 + Math.sin(x / (47 * ratio) + t / 300) * 0.3);
+      x ? g.lineTo(x, y) : g.moveTo(x, y);
+    }
+    g.lineWidth = 2 * ratio; g.stroke();
+  }
+}
+
+function onScroll() {
+  const mid = innerHeight * 0.62;
+  for (const el of document.querySelectorAll('.said-line, [data-kept]')) el.classList.toggle('in', el.getBoundingClientRect().top < mid);
+  // The names are typed in as the voices go by.
+  const typed = clamp((innerHeight * 0.7 - $('people').getBoundingClientRect().top) / (innerHeight * 0.55));
+  document.querySelectorAll('.voice').forEach((row, i) => {
+    const mine = clamp(typed * 3 - i);
+    const name = VOICES[i][2];
+    row.querySelector('.name').textContent = name.slice(0, Math.round(mine * name.length));
+    row.classList.toggle('named', mine >= 1);
+  });
+  document.querySelectorAll('#frames figure').forEach((f, i) => (f.style.opacity = clamp((innerHeight * 0.8 - f.getBoundingClientRect().top) / 160 - i * 0.3)));
+}
+
+// Capote runs on a Mac. On anything else the button cannot download it, so it
+// hands over the link instead: the share sheet on a phone, the clipboard elsewhere.
+// (An iPad says it is a Mac; it is told apart by having a touch screen.)
+const ON_MAC = /Mac/.test(navigator.platform || navigator.userAgent) && !(navigator.maxTouchPoints > 1) && !/iPhone|iPad|iPod|Android/.test(navigator.userAgent);
+const LINK = 'https://donlion.github.io/capote-public/';
+if (!ON_MAC) {
+  const canShare = typeof navigator.share === 'function';
+  document.querySelectorAll('.get').forEach((button) => {
+    button.textContent = canShare ? 'Send the link to my Mac' : 'Copy the link for my Mac';
+    button.dataset.send = '1';
+    const needs = button.nextElementSibling;
+    if (needs?.classList.contains('needs')) needs.innerHTML = '<b>Capote is a Mac app.</b> Free, for Apple silicon and macOS 14.2 or newer.<span class="copied"></span>';
+  });
+}
+async function sendLink(button) {
+  const said = button.parentElement.querySelector('.copied');
+  try {
+    if (typeof navigator.share === 'function') return await navigator.share({ title: 'Capote', text: 'Meeting notes that stay on your Mac.', url: LINK });
+    await navigator.clipboard.writeText(LINK);
+    if (said) said.textContent = 'Copied. Paste it somewhere your Mac will see it.';
+    else { const was = button.textContent; button.textContent = 'Copied'; setTimeout(() => (button.textContent = was), 1800); }
+  } catch (err) {
+    // Sharing put off by the user is not a failure; anything else, show the address.
+    if (err?.name !== 'AbortError' && said) said.textContent = LINK;
+  }
+}
+
+
+document.addEventListener('click', (e) => {
+  const sendTo = e.target.closest('[data-send]');
+  if (sendTo) { e.preventDefault(); return sendLink(sendTo); }
+  if (e.target.closest('#mark')) { const c = $('clock'); c.classList.remove('marked'); void c.offsetWidth; c.classList.add('marked'); }
+  if (e.target.closest('#go')) scrollTo({ top: innerHeight * 0.95, behavior: 'smooth' });
+});
+addEventListener('scroll', onScroll, { passive: true });
+addEventListener('resize', onScroll);
+
+const began = performance.now();
+function frame(now) {
+  voice *= 0.94;
+  $('clock').textContent = fmt((now - began) / 1000);
+  if (scrollY < innerHeight) drawLine($('osc'), Math.min(1, 0.05 + voice + 0.04 * Math.sin(now / 700)), now);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+onScroll();
+</script>
+</body>
+</html>
