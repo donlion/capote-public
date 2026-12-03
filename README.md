@@ -5,36 +5,63 @@
 
 # Capote
 
-A small Mac app that records a meeting, transcribes it on your own computer,
-tells the voices apart, and has the AI tool you already use write the notes.
+Meeting notes that never leave your Mac unless you say so.
 
-Recordings, transcripts and voices stay on your computer. Only the transcript
-goes to the AI program you chose, on your own login.
+Capote records your meeting, writes down who said what, and gives you notes
+you can skim in half a minute. The recording and the transcription happen on
+your own computer.
 
-## Download
+**[Download for Mac](../../releases/latest)**
 
-Get the latest version from [Releases](../../releases/latest): the `.dmg`
-file. Open it and drag Capote to Applications.
+## Your meetings stay yours
 
-**Opening it the first time.** Capote is not yet signed with an Apple
-developer certificate, so macOS will refuse to open it at first. Open it once,
-let macOS say no, then go to System Settings › Privacy & Security, scroll down
-and choose **Open Anyway**. This is needed once.
+Most meeting note-takers work by sending your meeting to their servers.
+Capote has no servers.
 
-## What it needs
+- **Transcribed on your Mac.** Speech is turned into text by a model that
+  runs on your own computer. The recording stays there.
+- **Voices stay on your Mac.** Capote learns to tell people apart and
+  remembers them for next time. Those voice prints are kept on your computer
+  and are never given to any AI.
+- **Bring your own AI.** The notes are written by the AI tool you already
+  use: Claude Code, Codex or Gemini, on your own login. Capote holds no keys
+  or accounts of its own, and starts the tool with as little access as it
+  allows: for Claude Code and Codex, the one meeting's folder and nothing else
+  on your Mac.
+- **Or keep it all local.** Choose Ollama and the notes are written on your
+  Mac too. Then nothing about the meeting goes anywhere.
+- **No account, no tracking.** There is nothing to sign up for. Capote itself
+  goes online for two things only: to fetch its speech models once, and to check
+  for a new version, which you can switch off.
 
-- A Mac with Apple silicon, macOS 14.2 or newer.
-- whisper.cpp, which does the transcribing: `brew install whisper-cpp`
-- An AI program for the notes: Claude Code, Codex, Gemini or Ollama. Capote
-  finds the one you have, including the Claude Code inside the Claude desktop
-  app.
+Everything is kept as ordinary files in a folder you choose, so you can read,
+move or delete it without Capote.
 
-On first start Capote offers to download the speech and voice models (about
-620 MB, once).
+## What you get
 
-## Worth knowing
+- Notes sorted by subject, with the decisions and who does what next.
+- A transcript with names and times; click a time to hear that moment.
+- Pictures of the screen when someone says "screenshot this", or
+  "Capote, remember this".
+- Questions answered about any meeting: "what did we agree on the price?"
+- Meetings that change language midway. You choose the languages you speak.
+- Notes as a PDF to send on, after you have chosen what goes in.
 
-- Tell people you are recording. The app does not announce itself.
-- Use headphones if you can; otherwise the microphone also hears the others.
-- Roughly 1.1 GB of disk per hour for the screen, 30 MB per hour per sound
-  track.
+## Getting started
+
+1. **Download** the `.dmg` from [Releases](../../releases/latest), open it and
+   drag Capote to Applications.
+2. **Open it.** macOS will refuse the first time, because Capote is not yet
+   signed with an Apple certificate. Go to System Settings › Privacy &
+   Security, scroll down and choose **Open Anyway**. Once is enough.
+3. **Install the transcriber:** `brew install whisper-cpp`
+4. **Press Record.** Capote offers to download its speech models the first
+   time (about 620 MB).
+
+You need a Mac with Apple silicon and macOS 14.2 or newer. For the notes you
+need one of Claude Code, Codex, Gemini or Ollama; Capote finds the one you
+have. It keeps itself up to date.
+
+## One thing to remember
+
+Tell people you are recording. Capote does not announce itself.
