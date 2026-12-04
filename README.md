@@ -29,9 +29,14 @@ Capote has no servers.
   allows: for Claude Code and Codex, the one meeting's folder and nothing else
   on your Mac.
 - **Fact boxes, if you switch them on.** An experiment: while recording, a
-  product or company that comes up is explained in a small box on your
-  screen. Only then do the last lines said go to the AI tool during the
-  meeting, and it may search the web with them. It is given no files.
+  product, company or reference that comes up is explained in a small box on
+  your screen. Only then do the last lines said go to the AI tool during the
+  meeting, and it may search the web with them. It is given no files. If you
+  add a TypeSafe key to decide what is worth looking up, those lines go to
+  TypeSafe too; without one, a small model on your Mac can decide instead.
+- **Your calendar is only read.** Also an experiment: Capote can show the
+  next meetings from your Mac's calendar. It reads them on your computer,
+  through macOS, and writes and sends nothing.
 - **Or keep it all local.** Choose Ollama and the notes are written on your
   Mac too. Then nothing about the meeting goes anywhere.
 - **No account, no tracking.** There is nothing to sign up for. Capote itself
@@ -45,6 +50,9 @@ move or delete it without Capote.
 
 - Notes sorted by subject, with the decisions and who does what next.
 - A transcript with names and times; click a time to hear that moment.
+- Names spelled right: keep a list of the words it should know, and a name
+  you correct goes on it.
+- A recording named after the meeting in your calendar, with who was invited.
 - Pictures of the screen when someone says "screenshot this", or
   "Capote, remember this".
 - Questions answered about any meeting: "what did we agree on the price?"

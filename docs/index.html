@@ -42,6 +42,9 @@
   .glasses { width: 64px; height: auto; display: block; margin: 0 auto 18px; }
   .rec-live { display: inline-flex; align-items: center; gap: 7px; color: var(--accent-ink); font-weight: 650; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
   .rec-live i { width: 8px; height: 8px; border-radius: 50%; background: var(--red); animation: pulse 1.6s ease-in-out infinite; }
+  /* The meeting's name, from the calendar, as the app shows it while recording. */
+  .rec-title { margin-top: 10px; font-weight: 600; font-size: 15px; }
+  .rec-who { color: var(--faint); font-size: 13px; }
   @keyframes pulse { 50% { opacity: .35; } }
   .bigclock { position: relative; display: inline-block; font-size: 70px; font-weight: 300; font-variant-numeric: tabular-nums; letter-spacing: -.02em; line-height: 1.1; margin: 8px 0 0; }
   .bigclock::after { content: ""; position: absolute; left: 4px; right: 4px; bottom: 6px; height: 2px; border-radius: 1px; background: var(--accent-ink); transform: scaleX(0); opacity: 0; }
@@ -61,7 +64,8 @@
 
   /* ---- What is said, as the page goes by --------------------------------- */
   .col { max-width: 640px; margin: 0 auto; padding: 0 24px; }
-  .talk { padding: 40px 0 10px; }
+  /* Top and bottom only: the sides are the column's, and on a phone they are all the margin there is. */
+  .talk { padding-top: 40px; padding-bottom: 10px; }
   .said-line { display: grid; grid-template-columns: 54px 1fr; gap: 6px; padding: 5.5vh 0; font-size: 21px; line-height: 1.4; opacity: .12; transform: translateY(10px); transform-origin: left center; transition: opacity .5s, transform .5s, filter .5s; }
   .said-line.in { opacity: 1; transform: none; }
   .said-line time { color: var(--faint); font: 12px/2.2 ui-monospace, Menlo, monospace; }
@@ -72,6 +76,21 @@
   .slide { width: 190px; height: 118px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); padding: 14px; text-align: left; flex: none; }
   .slide b { display: block; font-size: 13px; margin-bottom: 8px; } .slide i { display: block; height: 5px; border-radius: 3px; background: var(--track); margin: 6px 0; }
   .kept small { color: var(--soft); font-size: 13.5px; }
+  /* A fact box where it came up: hanging from the chip, as on the screen. */
+  .came { margin: -2vh 0 3vh 60px; opacity: 0; transform: translateY(-6px); transition: opacity .5s .2s, transform .5s .2s; }
+  .came.in { opacity: 1; transform: none; }
+  .came small { display: block; margin-top: 10px; color: var(--soft); font-size: 13.5px; }
+  .onscreen { width: min(420px, 100%); background: var(--track); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+  .chip { display: inline-flex; align-items: center; height: 40px; padding: 0 6px 0 10px; border-radius: 99px; background: var(--chip); color: var(--chip-ink); border: 1px solid rgb(255 255 255 / .14); }
+  .chip .face { width: 34px; height: 28px; background: center / 26px auto no-repeat; }
+  .chip .dot { width: 8px; height: 8px; border-radius: 50%; background: #ee4a3f; margin: 0 6px 0 4px; animation: pulse 1.6s ease-in-out infinite; }
+  .chip .btn { width: 28px; height: 28px; border-radius: 99px; display: inline-grid; place-items: center; }
+  .chip .btn.lit { background: rgb(255 255 255 / .16); color: #ee4a3f; }
+  .chip .sq { width: 10px; height: 10px; border-radius: 2px; background: #ee4a3f; }
+  .box { width: min(280px, 100%); padding: 9px 11px 10px 12px; border-radius: 12px; background: var(--chip); color: var(--chip-ink); border: 1px solid rgb(255 255 255 / .14); font-size: 12.5px; line-height: 1.4; text-align: left; }
+  .box strong { font-size: 13px; font-weight: 650; }
+  .box p { margin: 3px 0 0; opacity: .82; }
+  .box u { display: block; margin-top: 5px; font-size: 11.5px; opacity: .6; text-underline-offset: 2px; }
   .stopline { text-align: center; padding: 60px 0 30px; }
 
   /* ---- What the app makes of it ------------------------------------------ */
@@ -97,6 +116,27 @@
   .mini div:first-child { border-top: 0; }
   .mini time { color: var(--faint); font: 12px/2 ui-monospace, Menlo, monospace; }
   .mini b { margin-right: 6px; }
+  /* A name that was put right, and the words the transcript is told to know. */
+  .pencil { display: inline-block; vertical-align: -1px; margin-left: 7px; color: var(--faint); }
+  .heard { display: block; color: var(--faint); font-size: 12.5px; margin-top: 2px; }
+  .heard s { text-decoration-color: var(--accent-ink); }
+  .words { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 22px; }
+  .words span { padding: 4px 11px; border-radius: 99px; background: var(--accent-soft); color: var(--accent-ink); font-size: 13px; font-weight: 550; }
+  /* The first screen, with what the calendar holds next. */
+  .first { text-align: center; margin-top: 34px; }
+  .orb { width: 92px; height: 92px; border-radius: 50%; background: var(--red); display: grid; place-items: center; margin: 0 auto; box-shadow: 0 0 0 9px var(--red-soft); }
+  .orb i { width: 28px; height: 28px; border-radius: 50%; background: var(--on-red); }
+  .orb-label { margin: 22px 0 26px; font-weight: 600; font-size: 15px; }
+  .orb-label span { color: var(--soft); font-weight: 400; }
+  .events { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; text-align: left; }
+  .event-card { position: relative; display: grid; gap: 2px; align-content: start; min-width: 0; padding: 10px 12px 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  .event-card.on { border-color: var(--soft); }
+  .event-card .tick { position: absolute; top: 9px; right: 10px; color: var(--accent-ink); opacity: 0; }
+  .event-card.on .tick { opacity: 1; }
+  .event-when { font-size: 12px; color: var(--faint); font-variant-numeric: tabular-nums; }
+  .event-card.now .event-when { color: var(--accent-ink); font-weight: 600; }
+  .event-title { font-weight: 550; line-height: 1.3; }
+  .event-who { font-size: 12px; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .notes h2 { font: 600 24px/1.2 "Iowan Old Style", "Palatino Linotype", Georgia, serif; letter-spacing: -.015em; margin: 0 0 6px; }
   .notes .sum { color: var(--soft); font-size: 15px; }
   .notes h3 { font-size: 15px; font-weight: 650; margin: 20px 0 6px; }
@@ -133,6 +173,8 @@
     .said-line { grid-template-columns: 1fr; gap: 0; font-size: 19px; padding: 4.5vh 0; }
     .said-line time { line-height: 1.6; }
     .kept { margin-left: 0; flex-direction: column; align-items: flex-start; gap: 10px; }
+    .came { margin-left: 0; }
+    .events { grid-template-columns: 1fr; }
     .notes.card { padding: 22px 20px; }
     .chapter { padding-top: 12vh; }
     .end { padding: 70px 20px 90px; }
@@ -146,6 +188,7 @@
   <div class="stage" id="stage">
     <img class="glasses glasses-light" data-asset="glasses.png" alt=""><img class="glasses glasses-dark" data-asset="glasses-inverted.png" alt="">
     <span class="rec-live"><i></i>Recording</span>
+    <div class="rec-title">Editorial: Ruth’s piece</div><div class="rec-who">From your calendar · James and Emma invited</div>
     <div class="bigclock" id="clock">00:00</div>
     <canvas class="wide-osc" id="osc"></canvas>
     <div class="two"><button class="pill-mark" id="mark"><svg viewBox="0 0 18 18"><path d="M5 2.5v13M5 3.5h8l-2 3 2 3H5"/></svg>Mark this moment</button><button class="pill-stop" id="go"><i></i><span>Stop</span></button></div>
@@ -155,9 +198,10 @@
   <div class="col talk" id="talk"></div>
   <div class="stopline" id="stopline"><span class="pill-stop"><i></i><span>Stop</span></span></div>
   <div class="chapter" id="people"><h2>It tells the voices apart.</h2><p>Name a voice once. Capote knows it next time.</p><div class="panel" id="voices"></div></div>
-  <div class="chapter"><h2>It writes down who said what.</h2><div class="panel mini" id="mini"></div></div>
-  <div class="chapter"><h2>It keeps what was on the screen.</h2><p>Say "Capote, remember this", or press Mark.</p><div class="frames" id="frames"></div></div>
-  <div class="chapter"><h2>And hands you the notes.</h2><div class="notes card" id="notes"></div></div>
+  <div class="chapter"><h2>It writes down who said what.</h2><p>Names too. Keep a list of the words it should know; a name you correct goes on it.</p><div class="words"><span>Ruth</span><span>Holcomb</span><span>In Cold Blood</span></div><div class="panel mini" id="mini"></div></div>
+  <div class="chapter"><h2>It keeps what was on the screen.</h2><p>Say “Capote, remember this”, or press Mark.</p><div class="frames" id="frames"></div></div>
+  <div class="chapter"><h2>It hands you the notes.</h2><div class="notes card" id="notes"></div></div>
+  <div class="chapter"><h2>And knows what is next.</h2><p>Capote reads the next meetings from your Mac’s calendar. Pick one, and the recording takes its name and knows who was invited. Still an experiment.</p><div class="first" id="next"></div></div>
   <div class="end" id="end"></div>
 </main>
 
@@ -170,38 +214,54 @@ const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math
 const STILL = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // The meeting. Everything further down the page is made from these lines.
+// `kept` is a picture someone asked for; `fact` a thing that came up and was explained.
 const SAID = [
-  ['00:04', 'Alice', 1, "Ruth's piece came in at thirty thousand words."],
+  ['00:04', 'Alice', 1, 'Ruth’s piece came in at thirty thousand words.'],
   ['00:08', 'James', 2, 'Thirty? We asked for eight.'],
-  ['00:11', 'Alice', 1, "I know. I tried cutting the trial. I couldn't."],
-  ['18:40', 'James', 2, "Here's the split. Four parts, September to December."],
-  ['18:43', 'Alice', 1, 'Capote, remember this.', 'The four parts, as they were on screen'],
-  ['18:47', 'Emma', 3, "That's got the family's name on it."],
-  ['18:49', 'Alice', 1, "It doesn't leave my laptop."],
-  ['18:52', 'Emma', 3, "Good. I can't check all of it by September, though."],
-  ['18:57', 'James', 2, 'Just part one, then. By the twentieth of July?'],
-  ['19:01', 'Emma', 3, 'Give me till the twenty-second.'],
+  ['00:11', 'Alice', 1, 'I know. I tried cutting the trial. I couldn’t.'],
+  ['00:17', 'James', 2, 'Then we don’t cut it. We run it in parts, the way The New Yorker ran In Cold Blood.', { fact: true }],
+  ['00:24', 'Alice', 1, 'How many parts?'],
+  ['00:26', 'James', 2, 'Four, September to December. Here’s the split.'],
+  ['00:31', 'Alice', 1, 'Capote, remember this.', { kept: true }],
+  ['00:35', 'Emma', 3, 'Wait, the family’s name is on that slide. Is this being recorded?'],
+  ['00:39', 'Alice', 1, 'On my laptop. It doesn’t leave it.'],
+  ['00:43', 'Emma', 3, 'Good. I can’t check all of it by September, though.'],
+  ['00:48', 'James', 2, 'Just part one, then. By the twentieth of July?'],
+  ['00:52', 'Emma', 3, 'Give me till the twenty-second.'],
 ];
+// The fact box for "In Cold Blood", under the chip as it shows on the screen.
+const FACT = `<div class="onscreen"><span class="chip"><span class="face" style="background-image:url(${ASSETS}glasses-inverted.png)"></span><span class="dot"></span><span class="btn"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M4 1.5v13M4 2.5h8l-2 3 2 3H4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="btn lit"><svg viewBox="0 0 16 16" width="14" height="14"><rect x="2" y="3" width="12" height="10" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 6.8h6M5 9.4h3.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="btn"><span class="sq"></span></span></span>
+  <div class="box"><strong>In Cold Blood</strong><p>Truman Capote’s account of the murder of a Kansas family in 1959. The New Yorker ran it in four parts in 1965, before it came out as a book.</p><u>newyorker.com</u></div></div>`;
+const PENCIL = '<svg class="pencil" viewBox="0 0 16 16" width="11" height="11"><path d="M11.2 2.3l2.5 2.5-8 8-3 .5.5-3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+const TICK = '<svg class="tick" viewBox="0 0 14 14" width="14" height="14"><path d="M3 7.5l2.6 2.6L11 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+// The first screen once this meeting is over: the calendar's next one is the checking just agreed.
+const NEXT = `<div class="orb"><i></i></div><p class="orb-label">Record <span>Fact-checking, part one</span></p><div class="events">
+  <div class="event-card now on"><span class="event-when">Now · until 15:00</span><span class="event-title">Fact-checking, part one</span><span class="event-who">Emma</span>${TICK}</div>
+  <div class="event-card"><span class="event-when">Tomorrow 09:30</span><span class="event-title">Cover</span><span class="event-who">James and 3 others</span>${TICK}</div>
+  <div class="event-card"><span class="event-when">Thu 10:00</span><span class="event-title">Editorial</span><span class="event-who">James, Emma</span>${TICK}</div>
+</div>`;
 const SLIDE = '<div class="slide"><b>The four parts</b><i style="width:80%"></i><i style="width:62%"></i><i style="width:70%"></i></div>';
-const NOTES = `<h2>Ruth's piece runs in four parts, September to December</h2>
+const NOTES = `<h2>Ruth’s piece runs in four parts, September to December</h2>
   <p class="sum">It came in at 30,000 words against 8,000 asked for; it runs uncut, and part one is checked first.</p>
   <h3>Running it</h3>
-  <ul><li>30,000 words delivered; 8,000 asked for <span class="t">00:04</span></li><li>Uncut, in four parts, September to December <span class="t">18:40</span></li></ul>
+  <ul><li>30,000 words delivered; 8,000 asked for <span class="t">00:04</span></li><li>Uncut, in four parts, September to December <span class="t">00:26</span></li></ul>
   <h3>Checking</h3>
-  <ul><li>All of it before September is not possible; part one first <span class="t">18:52</span></li></ul>
+  <ul><li>All of it before September is not possible; part one first <span class="t">00:43</span></li></ul>
   <h3>Next steps</h3>
   <ul><li><b>Check part one</b> (Emma), by 22 July</li></ul>`;
-const VOICES = [['Voice 1', 'spoke for 14:20', 'Alice', '“I tried cutting the trial. I couldn\'t.”'], ['Voice 2', 'spoke for 11:05', 'James', '“Thirty? We asked for eight.”'], ['Voice 3', 'spoke for 08:35', 'Emma', '“Give me till the twenty-second.”']];
-const END = `<ul class="three"><li>Transcribed on your own computer.</li><li>Notes by the AI you already use.</li><li>No servers. No account. No tracking.</li></ul><img class="appicon glasses-light" src="${ASSETS}mark.png" alt="Capote"><img class="appicon glasses-dark" src="${ASSETS}mark-inverted.png" alt="Capote"><a class="get" href="https://github.com/donlion/capote-public/releases/latest">Download for Mac</a><div class="install"><h3>Installing it</h3><ol>
+const VOICES = [['Voice 1', 'spoke for 14:20', 'Alice', '“I tried cutting the trial. I couldn’t.”'], ['Voice 2', 'spoke for 11:05', 'James', '“Thirty? We asked for eight.”'], ['Voice 3', 'spoke for 08:35', 'Emma', '“Give me till the twenty-second.”']];
+const END = `<ul class="three"><li>Recorded and transcribed on your own computer.</li><li>Notes by the AI you already use.</li><li>Capote has no servers, and no account to make.</li></ul><img class="appicon glasses-light" src="${ASSETS}mark.png" alt="Capote"><img class="appicon glasses-dark" src="${ASSETS}mark-inverted.png" alt="Capote"><a class="get" href="https://github.com/donlion/capote-public/releases/latest">Download for Mac</a><div class="install"><h3>Installing it</h3><ol>
   <li>Open the download and drag Capote to Applications.</li>
   <li>Open Capote. macOS will refuse, because Capote is not from the App Store. Choose <b>Done</b>.</li>
   <li>Go to System Settings › Privacy &amp; Security, scroll down, and choose <b>Open Anyway</b>. Once is enough.</li>
 </ol></div>`;
 
-$('talk').innerHTML = SAID.map(([t, name, v, text, kept]) => `<div class="said-line"><time>${t}</time><span><b class="v${v}">${name}</b>${text}</span></div>${kept ? `<div class="kept" data-kept>${SLIDE}<small>Kept because someone asked</small></div>` : ''}`).join('');
+$('talk').innerHTML = SAID.map(([t, name, v, text, more = {}]) => `<div class="said-line"><time>${t}</time><span><b class="v${v}">${name}</b>${text}</span></div>${more.kept ? `<div class="kept" data-kept>${SLIDE}<small>Kept because someone asked</small></div>` : ''}${more.fact ? `<div class="came" data-kept>${FACT}<small>Explained as it comes up, if you switch that on. Still an experiment.</small></div>` : ''}`).join('');
 $('voices').innerHTML = VOICES.map(([label, spoke, , said]) => `<div class="voice"><span class="listen">Listen</span><div class="who"><b>${label}</b><span>${spoke}</span><em>${said}</em></div><div class="name"></div><small>Recognised from earlier meetings</small></div>`).join('');
-$('mini').innerHTML = SAID.slice(5, 10).map(([t, name, v, text]) => `<div><time>${t}</time><span><b class="v${v}">${name}</b>${text}</span></div>`).join('');
-$('frames').innerHTML = [['18:43', 'Asked for', 'The four parts'], ['26:10', 'Marked by you', 'Checking, part one']].map(([t, kind, title]) => `<figure><div class="slide"><b>${title}</b><i style="width:78%"></i><i style="width:60%"></i><i style="width:70%"></i></div><figcaption><span>${t}</span><em>${kind}</em></figcaption></figure>`).join('');
+// The start of the transcript; in its first line a name was put right.
+$('mini').innerHTML = SAID.slice(0, 5).map(([t, name, v, text], i) => `<div><time>${t}</time><span><b class="v${v}">${name}</b>${text}${i ? '' : `${PENCIL}<span class="heard">Heard as <s>Roots</s>. Put right by your AI.</span>`}</span></div>`).join('');
+$('next').innerHTML = NEXT;
+$('frames').innerHTML = [['00:31', 'Asked for', 'The four parts'], ['26:10', 'Marked by you', 'Checking, part one']].map(([t, kind, title]) => `<figure><div class="slide"><b>${title}</b><i style="width:78%"></i><i style="width:60%"></i><i style="width:70%"></i></div><figcaption><span>${t}</span><em>${kind}</em></figcaption></figure>`).join('');
 $('notes').innerHTML = NOTES;
 $('end').innerHTML = END;
 
