@@ -325,6 +325,22 @@ if (!ON_MAC) {
     if (needs?.classList.contains('needs')) needs.innerHTML = '<b>Capote is a Mac app.</b> Free, for Apple silicon and macOS 14.2 or newer.<span class="copied"></span>';
   });
 }
+// On a Mac the button starts the download itself. The file's name carries the
+// version, so the latest release is asked for it; until GitHub has answered,
+// or if it does not, the button leads to the release's page as before.
+if (ON_MAC) {
+  fetch('https://api.github.com/repos/donlion/capote-public/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+    .then((res) => (res.ok ? res.json() : null))
+    .then((release) => {
+      const dmg = release?.assets?.find((asset) => asset.name.endsWith('.dmg'));
+      if (!dmg) return;
+      document.querySelectorAll('.get').forEach((button) => {
+        button.href = dmg.browser_download_url;
+        button.setAttribute('download', dmg.name);
+      });
+    })
+    .catch(() => {});
+}
 async function sendLink(button) {
   const said = button.parentElement.querySelector('.copied');
   try {
