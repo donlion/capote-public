@@ -213,46 +213,6 @@
     .end { padding: 70px 20px 90px; }
   }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .said-line { filter: none; } }
-  /* Going off the record, said under the line where it would be used. */
-  .aside-off { margin: -2vh 0 3vh 60px; display: flex; gap: 16px; align-items: center; opacity: 0; transform: translateY(-6px); transition: opacity .5s .2s, transform .5s .2s; }
-  .aside-off.in { opacity: 1; transform: none; }
-  .aside-off small { color: var(--soft); font-size: 13.5px; max-width: 30em; }
-  .pill-off { flex: none; display: inline-flex; align-items: center; padding: 6px 13px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); font-size: 13px; text-decoration: underline; text-underline-offset: 2px; }
-  /* Sharing nearby, to try: your Mac and a reader's, side by side. The
-     switch is off until the chapter is scrolled to (see the script). */
-  html { --warn: #efe3c4; } html[data-mode='dark'] { --warn: #3a3220; }
-  .wave { vertical-align: -3px; margin-right: 7px; color: var(--accent); flex: none; }
-  .sline { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 10px; background: var(--warn); font-size: 14px; text-align: left; }
-  .sline b { font-weight: 650; } .sline u { color: var(--accent-ink); text-underline-offset: 2px; }
-  @media (max-width: 600px) { .aside-off { margin-left: 0; flex-direction: column; align-items: flex-start; gap: 8px; } }
-  .sw { display: inline-block; width: 36px; height: 21px; border-radius: 99px; background: var(--track); position: relative; flex: none; vertical-align: middle; }
-  .sw::after { content: ""; position: absolute; left: 2px; top: 2px; width: 17px; height: 17px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); }
-  .sw.on { background: var(--accent); } .sw.on::after { left: auto; right: 2px; }
-  .switchrow { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 0; text-align: left; font-size: 15px; }
-  .switchrow b { font-weight: 600; } .switchrow small { color: var(--faint); font-size: 13px; margin-left: 10px; }
-  .readonly { font-size: 11px; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; color: var(--faint); border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px; white-space: nowrap; }
-  .mac { border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 12px 14px 14px; text-align: left; min-width: 0; }
-  .mac > small { display: block; color: var(--faint); font-size: 12px; margin-bottom: 8px; }
-  .mac p { margin: 6px 0 0; color: var(--soft); font-size: 13.5px; }
-  .mac .switchrow { padding: 0; } .mac .sline { font-size: 13px; padding: 8px 11px; }
-  .gone { color: var(--soft); font-size: 13.5px; } .gone b { display: block; color: var(--ink); font-size: 14.5px; }
-  .opts { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; } .opts span { font-size: 12px; padding: 2px 9px; border-radius: 99px; border: 1px solid var(--line); color: var(--soft); } .opts span.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-  .nothing { color: var(--faint); font-size: 13.5px; }
-  .live2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: stretch; }
-  .under3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 22px; text-align: left; font-size: 14.5px; color: var(--soft); } .under3 b { display: block; color: var(--ink); font-weight: 600; }
-  .live2 .mac { min-height: 300px; }
-  .live2 [data-s] { display: none; } .live2[data-state='never'] [data-s='never'], .live2[data-state='on'] [data-s='on'], .live2[data-state='stopped'] [data-s='stopped'] { display: block; animation: come .35s ease both; }
-  @keyframes come { from { opacity: 0; transform: translateY(4px); } }
-  .status { min-height: 2.9em; }
-  .menu2 { margin-top: 6px; transition: opacity .3s; } .live2:not([data-state='on']) .menu2 { opacity: .45; }
-  .grp { margin: 12px 0 5px; font-size: 11px; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; color: var(--faint); }
-  .pick, .one { display: flex; align-items: center; gap: 8px; width: 100%; padding: 4px 0; font-size: 14px; text-align: left; }
-  .pick i, .one i { width: 14px; height: 14px; border: 1.5px solid var(--faint); border-radius: 4px; flex: none; display: grid; place-items: center; } .one i { border-radius: 50%; border-color: var(--accent); box-shadow: inset 0 0 0 3px var(--card); background: var(--accent); }
-  .pick[aria-checked='true'] i { background: var(--accent); border-color: var(--accent); } .pick[aria-checked='true'] i::after { content: ""; width: 7px; height: 4px; border: 2px solid #fff; border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px, -1px); }
-  .tabs2 { display: flex; gap: 16px; margin-top: 12px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--soft); min-height: 27px; } .tabs2 span { padding-bottom: 6px; } .tabs2 span:first-child { color: var(--ink); font-weight: 600; border-bottom: 2px solid var(--accent-ink); margin-bottom: -1px; }
-  #body2 { font-size: 13.5px; margin-top: 10px; } #body2 b { font-weight: 650; } #body2 i { display: block; height: 6px; border-radius: 3px; background: var(--track); margin: 7px 0; } #body2 time { color: var(--faint); font: 11px ui-monospace, Menlo, monospace; margin-right: 8px; }
-  #body2 .rec { height: 74px; border-radius: 8px; background: var(--track); display: grid; place-items: center; color: var(--soft); font-size: 12px; }
-  @media (max-width: 600px) { .live2, .under3 { grid-template-columns: 1fr; } .live2 .mac { min-height: 0; } }
 </style>
 </head>
 <body>
@@ -275,14 +235,6 @@
   <div class="chapter"><h2>It writes down who said what.</h2><p>Names too. Keep a list of the words it should know; a name you correct goes on it.</p><div class="words"><span>Ruth</span><span>Holcomb</span><span>In Cold Blood</span></div><div class="panel mini" id="mini"></div></div>
   <div class="chapter"><h2>It keeps what was on the screen.</h2><p>Say “Capote, remember this”, or press Mark.</p><div class="frames" id="frames"></div></div>
   <div class="chapter"><h2>It hands you the notes.</h2><div class="notes card" id="notes"></div></div>
-  <div class="chapter"><h2>It can let the room read them.</h2><p>Only when you switch it on, and only to read.</p><div class="live2" id="live2"><div class="mac mine"><small>Your Mac</small><div class="switchrow"><b>Share nearby</b><i class="sw" id="sw2" role="switch" aria-checked="false" tabindex="0"></i></div>
-<p class="status" id="status2">Off, as every meeting starts. The notes are here and nowhere else.</p>
-<div class="menu2"><div class="grp">Readers get</div><button class="pick" data-get="notes" role="checkbox" aria-checked="true"><i></i>Notes</button><button class="pick" data-get="transcript" role="checkbox" aria-checked="true"><i></i>Transcript</button><button class="pick" data-get="recording" role="checkbox" aria-checked="false"><i></i>The recording</button>
-<div class="grp">Who gets in</div><div class="one"><i></i>Ask about each person</div><div class="grp">For</div><div class="opts"><span>15 min</span><span class="on">30 min</span><span>1 hour</span><span>Until I stop</span></div></div></div>
-<div class="mac their"><small>Emma’s Mac</small>
-<p class="nothing" data-s="never">Nothing nearby.</p>
-<div data-s="on"><div class="sline"><span><svg class="wave" viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/><path d="M5.6 5.6a4.8 4.8 0 0 0 0 6.8M12.4 5.6a4.8 4.8 0 0 1 0 6.8"/><path d="M3.2 3.2a8.2 8.2 0 0 0 0 11.6M14.8 3.2a8.2 8.2 0 0 1 0 11.6"/></svg><b>Alice</b> is sharing this with you for 30 more minutes</span><span class="readonly">Read only</span></div><div class="tabs2" id="tabs2"></div><div id="body2"></div></div>
-<div class="gone" data-s="stopped"><b>Alice stopped sharing</b>The meeting is on Alice’s Mac. Nothing of it was kept here.</div></div></div><div class="under3"><div><b>Off until you switch it on.</b>For one meeting, for as long as you say.</div><div><b>Read only.</b>A change is a suggestion you accept or decline.</div><div><b>Never copied.</b>Read from your Mac, by those you let in.</div></div></div>
   <div class="chapter"><h2>And knows what is next.</h2><p>Capote reads the next meetings from your Mac’s calendar. Pick one, and the recording takes its name and knows who was invited. Still an experiment.</p><div class="first" id="next"></div></div>
   <div class="end" id="end"></div>
 </main>
@@ -296,8 +248,7 @@ const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math
 const STILL = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // The meeting. Everything further down the page is made from these lines.
-// `kept` is a picture someone asked for; `fact` a thing that came up and was
-// explained; `off` where going off the record is mentioned.
+// `kept` is a picture someone asked for; `fact` a thing that came up and was explained.
 const SAID = [
   ['00:04', 'Alice', 1, 'Ruth’s piece came in at thirty thousand words.'],
   ['00:08', 'James', 2, 'Thirty? We asked for eight.'],
@@ -307,7 +258,7 @@ const SAID = [
   ['00:26', 'James', 2, 'Four, September to December. Here’s the split.'],
   ['00:31', 'Alice', 1, 'Capote, remember this.', { kept: true }],
   ['00:35', 'Emma', 3, 'Wait, the family’s name is on that slide. Is this being recorded?'],
-  ['00:39', 'Alice', 1, 'On my laptop. It doesn’t leave it.', { off: true }],
+  ['00:39', 'Alice', 1, 'On my laptop. It doesn’t leave it.'],
   ['00:43', 'Emma', 3, 'Good. I can’t check all of it by September, though.'],
   ['00:48', 'James', 2, 'Just part one, then. By the twentieth of July?'],
   ['00:52', 'Emma', 3, 'Give me till the twenty-second.'],
@@ -339,7 +290,7 @@ const END = `<ul class="three"><li>Recorded and transcribed on your own computer
   <li>Go to System Settings › Privacy &amp; Security, scroll down, and choose <b>Open Anyway</b>. Once is enough.</li>
 </ol></div>`;
 
-$('talk').innerHTML = SAID.map(([t, name, v, text, more = {}]) => `<div class="said-line"><time>${t}</time><span><b class="v${v}">${name}</b>${text}</span></div>${more.kept ? `<div class="kept" data-kept>${SLIDE}<small>Kept because someone asked</small></div>` : ''}${more.fact ? `<div class="came" data-kept>${FACT}<small>Explained as it comes up, if you switch that on. Still an experiment.</small></div>` : ''}${more.off ? `<div class="aside-off" data-kept><span class="pill-off">Go off the record</span><small>Nothing said meanwhile is kept. Or make the meeting private, and no AI sees it.</small></div>` : ''}`).join('');
+$('talk').innerHTML = SAID.map(([t, name, v, text, more = {}]) => `<div class="said-line"><time>${t}</time><span><b class="v${v}">${name}</b>${text}</span></div>${more.kept ? `<div class="kept" data-kept>${SLIDE}<small>Kept because someone asked</small></div>` : ''}${more.fact ? `<div class="came" data-kept>${FACT}<small>Explained as it comes up, if you switch that on. Still an experiment.</small></div>` : ''}`).join('');
 $('voices').innerHTML = VOICES.map(([label, spoke, , said]) => `<div class="voice"><span class="listen">Listen</span><div class="who"><b>${label}</b><span>${spoke}</span><em>${said}</em></div><div class="name"></div><small>Recognised from earlier meetings</small></div>`).join('');
 // The start of the transcript; in its first line a name was put right.
 $('mini').innerHTML = SAID.slice(0, 5).map(([t, name, v, text], i) => `<div><time>${t}</time><span><b class="v${v}">${name}</b>${text}${i ? '' : `${PENCIL}<span class="heard">Heard as <s>Roots</s>. Put right by your AI.</span>`}</span></div>`).join('');
@@ -465,27 +416,6 @@ document.addEventListener('click', (e) => {
   if (e.target.closest('#mark')) { const c = $('clock'); c.classList.remove('marked'); void c.offsetWidth; c.classList.add('marked'); }
   if (e.target.closest('#go')) scrollTo({ top: innerHeight * 0.95, behavior: 'smooth' });
 });
-// Sharing, to try: off until the chapter is scrolled to, then on. Turning it
-// off, or unticking a thing, shows at once on the other Mac.
-(() => { const box = document.getElementById('live2'), sw = document.getElementById('sw2'); if (!box) return;
-  let byHand = false, on = false, was = false;
-  const BODY = { notes: '<b>Next steps</b><br>Check part one (Emma), by 22 July<i style="width:86%"></i><i style="width:60%"></i>', transcript: '<time>00:04</time><b>Alice</b> Ruth’s piece came in at thirty thousand words.<i style="width:80%"></i><i style="width:64%"></i>', recording: '<div class="rec">00:00 / 34:00</div>' };
-  const NAME = { notes: 'Notes', transcript: 'Transcript', recording: 'Recording' };
-  const draw = () => {
-    const got = [...box.querySelectorAll('.pick[aria-checked="true"]')].map((p) => p.dataset.get);
-    box.dataset.state = on ? 'on' : was ? 'stopped' : 'never';
-    sw.classList.toggle('on', on); sw.setAttribute('aria-checked', String(on));
-    document.getElementById('status2').textContent = on ? 'Emma is reading, from this Mac. Nothing is copied to hers.' : 'Off, as every meeting starts. The notes are here and nowhere else.';
-    document.getElementById('tabs2').innerHTML = got.map((k) => `<span>${NAME[k]}</span>`).join('');
-    document.getElementById('body2').innerHTML = got.length ? BODY[got[0]] : '<span style="color:var(--faint)">Nothing of this meeting is shared.</span>';
-  };
-  const set = (to) => { on = to; if (to) was = true; draw(); };
-  sw.onclick = () => { byHand = true; set(!on); };
-  sw.onkeydown = (e) => (e.key === ' ' || e.key === 'Enter') && (e.preventDefault(), sw.onclick());
-  box.querySelectorAll('.pick').forEach((p) => (p.onclick = () => { p.setAttribute('aria-checked', String(p.getAttribute('aria-checked') !== 'true')); draw(); }));
-  addEventListener('scroll', () => { if (!byHand && !on && box.getBoundingClientRect().top < innerHeight * 0.5) set(true); }, { passive: true });
-  draw(); })();
-
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll);
 
