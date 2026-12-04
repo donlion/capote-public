@@ -37,6 +37,11 @@ Capote has no servers.
 - **Your calendar is only read.** Also an experiment: Capote can show the
   next meetings from your Mac's calendar. It reads them on your computer,
   through macOS, and writes and sends nothing.
+- **Shared only when you share it.** You can let people on the same network
+  read one meeting from your Mac: its notes, transcript and recording, as far
+  as you allow, to the people you let in, for as long as you leave it on.
+  Nothing is copied to their computer, and your Mac is closed to the network
+  again when you stop.
 - **Or keep it all local.** Choose Ollama and the notes are written on your
   Mac too. Then nothing about the meeting goes anywhere.
 - **No account, no tracking.** There is nothing to sign up for. Capote itself
