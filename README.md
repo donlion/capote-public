@@ -45,8 +45,10 @@ Capote has no servers.
 - **Or keep it all local.** Choose Ollama and the notes are written on your
   Mac too. Then nothing about the meeting goes anywhere.
 - **No account, no tracking.** There is nothing to sign up for. Capote itself
-  goes online for two things only: to fetch its speech models once, and to check
-  for a new version, which you can switch off.
+  goes online for three things only: to fetch its speech models once, to check
+  for a new version, which you can switch off, and once a month for a license
+  for the model that tells voices apart, which says that this Mac uses it and
+  nothing about your meetings.
 
 Everything is kept as ordinary files in a folder you choose, so you can read,
 move or delete it without Capote.
